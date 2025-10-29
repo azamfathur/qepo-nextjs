@@ -1,22 +1,24 @@
-import { Label } from "@radix-ui/react-dropdown-menu";
-import { FormInput } from "lucide-react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import Link from "next/link";
 import { useForm } from "react-hook-form";
-import z from "zod";
+import { FcGoogle } from "react-icons/fc";
 import { PageContainer } from "~/components/layout/PageContainer";
 import { SectionContainer } from "~/components/layout/SectionContainer";
 import { Button } from "~/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Checkbox } from "~/components/ui/checkbox";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "~/components/ui/form";
-import { Input } from "~/components/ui/input";
-import type { RegisterFormSchema } from "./forms/register";
-
-const formSchema = z.object({
-    username: z.string().min(2).max(50),
-})
+import { Card, CardContent, CardFooter, CardHeader } from "~/components/ui/card";
+import { Form } from "~/components/ui/form";
+import { type RegisterFormSchema, registerFormSchema } from "~/features/auth/pages/forms/register";
+import { RegisterFormInner } from "../components/registerFormInner";
 
 const RegisterPage = () => {
-    const form = useForm<RegisterFormSchema>();
+
+    const form = useForm<RegisterFormSchema>({
+        resolver: zodResolver(registerFormSchema)
+    });
+
+    const handleRegisterSubmit = (values: RegisterFormSchema) =>{
+        alert('registeer')
+    }
 
     return (
         <PageContainer>
@@ -28,44 +30,20 @@ const RegisterPage = () => {
                     </CardHeader>
                     <CardContent>
                         <Form {...form}>
-                            <form className="flex flex-col gap-y-1">
-                                <FormField
-                                control={form.control}
-                                name="email"
-                                render={({field}) => (
-                                <FormItem>
-                                    <FormLabel>Email</FormLabel>
-                                    <FormControl>
-                                    <Input />
-                                    </FormControl>
-                                    <FormDescription></FormDescription>
-                                    <FormMessage />
-                                </FormItem>
-                                )}
-                            />
-                                <FormField
-                                    control={form.control}
-                                    name="password"
-                                    render={({field}) => (
-                                    <FormItem>
-                                        <FormLabel>Password</FormLabel>
-                                        <FormControl>
-                                        <Input type="password" />
-                                        </FormControl>
-                                        <FormDescription></FormDescription>
-                                        <FormMessage />
-                                    </FormItem>
-                                    )}
-                                />
-                                <Label className="flex items-center gap-2 text-muted-foreground">
-                                    <Checkbox />
-                                     Show Password
-                                </Label>
-                                <Button className="mt-4">Buat Akun</Button>
-                            </form>
+                            <RegisterFormInner onRegisterSubmit={handleRegisterSubmit} />
                         </Form>
-
-                        {/* CONTINUE WITH GOOGLE */}
+                       {/* sign up with google */}
+                        <CardContent className="px-0 mt-4">
+                            <CardFooter className="px-0 flex flex-col space-y-4">
+                                <div className="flex items-center justify-between w-full gap-x-4">
+                                    <div className="h-[0.5] w-full border-t-2" />
+                                        <p className="flex-1 text-muted-foreground text-nowrap text-sm">Atau lanjut dengan</p>
+                                    <div className="h-[0.5] w-full border-t-2" />
+                                </div>
+                                <Button variant="secondary" className="w-full hover:cursor-pointer" size="lg"><FcGoogle />Buat akun dengan Google</Button>
+                                <p className="text-muted-foreground">Sudah punya akun ? <Link href="/login" className="text-primary font-bold">P, lomgin</Link></p>
+                            </CardFooter>
+                        </CardContent>
                     </CardContent>
                 </Card>
             </SectionContainer>
